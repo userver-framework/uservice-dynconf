@@ -55,7 +55,7 @@ userver::formats::json::Value MakeConfigModeMap(
         } else if (kill_switches_disabled.count(config_name) > 0) {
             config_mode = Mode::kKillSwitchDisabled;
         }
-        builder[config_name] = uservice_dynconf::models::ToString(config_mode);
+        builder[config_name] = uservice_dynconf::models::ToStringView(config_mode);
     }
 
     return builder.ExtractValue();

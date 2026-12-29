@@ -1,26 +1,11 @@
 #include <models/config.hpp>
 
-#include <cassert>
-#include <string>
-
 namespace uservice_dynconf::models {
 
-std::string ToString(Mode mode) {
-    switch (mode) {
-        case Mode::kDynamicConfig: {
-            return "dynamic_config";
-        }
-        case Mode::kKillSwitchEnabled: {
-            return "kill_switch_enabled";
-        }
-        case Mode::kKillSwitchDisabled: {
-            return "kill_switch_disabled";
-        }
-        default: {
-            assert(false);  // not expected case
-            return "unknown";
-        }
-    }
-};
+userver::utils::StringLiteral ToStringView(Mode mode) {
+    constexpr userver::utils::StringLiteral kUnknown{"unknown"};
+    const auto name = userver::storages::postgres::io::CppToUserPg<Mode>::enumerators.TryFindBySecond(mode);
+    return name.value_or(kUnknown);
+}
 
-};  // namespace uservice_dynconf::models
+}  // namespace uservice_dynconf::models
